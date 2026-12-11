@@ -1,0 +1,40 @@
+<!-- templates/report.html -->
+<h1>Vulnerability Assessment Report</h1>
+<p><strong>Target:</strong> {{ target }}</p>
+<p><strong>Tester:</strong> {{ tester }}</p>
+<p><strong>Date:</strong> {{ date }}</p>
+
+<h2>Executive Summary</h2>
+<p>
+  The assessment identified {{ findings|length }} findings.
+  {{ critical_count }} were rated Critical or High.
+</p>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>Severity</th>
+    <th>Finding</th>
+    <th>OWASP</th>
+    <th>Priority</th>
+    <th>Status</th>
+  </tr>
+  {% for finding in findings %}
+  <tr>
+    <td>{{ finding.severity }}</td>
+    <td>{{ finding.title }}</td>
+    <td>{{ finding.owasp_top10 }}</td>
+    <td>{{ finding.priority }}</td>
+    <td>{{ finding.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Detailed Findings</h2>
+{% for finding in findings %}
+<h3>{{ loop.index }}. {{ finding.title }}</h3>
+<p><strong>URL:</strong> {{ finding.url }}</p>
+<p><strong>Severity:</strong> {{ finding.severity }}</p>
+<p><strong>Description:</strong> {{ finding.description }}</p>
+<p><strong>Evidence:</strong> {{ finding.evidence }}</p>
+<p><strong>Remediation:</strong> {{ finding.solution }}</p>
+{% endfor %}
