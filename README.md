@@ -15,7 +15,7 @@
 
 ## Project Deliverables
 
-- [Project Report PDF](docs/VAULT_Project_Report.pdf)
+- [Project Report PDF](https://github.com/Laraib-code23/vault/blob/main/VAULT_Project_Report.pdf)
 - [Loom Video Walkthrough](https://www.loom.com/share/9e7fb43ebaa24bf2ab079d923a6071cb)
 
 ---
